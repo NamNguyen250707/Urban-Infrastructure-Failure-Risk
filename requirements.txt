@@ -1,0 +1,5 @@
+numpy
+pandas
+# only for the optional layout script work/final_poster.py
+reportlab
+python-pptx
