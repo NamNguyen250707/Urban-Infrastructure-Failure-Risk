@@ -1,6 +1,6 @@
 """Run: python analysis-cv.py path/to/urbandata.csv [results.json].
 
-Parallel version of analysis-final.py. Cleaning, features, the 12 configurations and the
+Replaces analysis-final.py (removed; see commit 81ab486). Cleaning, features, the 12 configurations and the
 92-row test set are identical; only model selection changes:
 - the old 274-row training set and 90-row validation set are merged into one 364-row
   development set (an 80/20 split with the same test rows as analysis-final.py);
