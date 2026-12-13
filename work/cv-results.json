@@ -423,5 +423,255 @@
       "test_missed": 0,
       "test_false_alarms": 0
     }
-  ]
+  ],
+  "season_analysis": {
+    "logistic_l2": 10,
+    "ablation": {
+      "mean_f1_with": 0.8734378629812338,
+      "mean_f1_without": 0.8367979439351091,
+      "mean_difference": 0.03663991904612485,
+      "better_with": 20
+    },
+    "out_of_fold": {
+      "winter": {
+        "failures": 3,
+        "mean_recall": 0.6666666666666665
+      },
+      "spring": {
+        "failures": 7,
+        "mean_recall": 0.7642857142857141
+      },
+      "summer": {
+        "failures": 95,
+        "mean_recall": 0.8794736842105264
+      },
+      "autumn": {
+        "failures": 29,
+        "mean_recall": 0.6844827586206896
+      }
+    },
+    "summer_above_autumn": 20,
+    "repeats": [
+      {
+        "seed": 0,
+        "with_season": 0.8693013073882639,
+        "without_season": 0.8418141724775017,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 1,
+        "with_season": 0.8769122952519179,
+        "without_season": 0.8407717804102773,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 83,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 2,
+        "with_season": 0.8741179188656595,
+        "without_season": 0.8355996699461745,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 84,
+          "autumn": 19
+        }
+      },
+      {
+        "seed": 3,
+        "with_season": 0.8724729502831611,
+        "without_season": 0.8387541030061161,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 4,
+        "with_season": 0.8705913134484563,
+        "without_season": 0.8394837238233464,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 83,
+          "autumn": 19
+        }
+      },
+      {
+        "seed": 5,
+        "with_season": 0.8785260821309656,
+        "without_season": 0.8365202080832332,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 6,
+        "with_season": 0.872965404965405,
+        "without_season": 0.8429821501250071,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 7,
+        "with_season": 0.8731778933795742,
+        "without_season": 0.8369199925833218,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 19
+        }
+      },
+      {
+        "seed": 8,
+        "with_season": 0.8777643928398646,
+        "without_season": 0.8312846372852164,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 9,
+        "with_season": 0.8785832555244321,
+        "without_season": 0.8500263524543875,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 83,
+          "autumn": 21
+        }
+      },
+      {
+        "seed": 10,
+        "with_season": 0.8674713584288052,
+        "without_season": 0.8322905417563803,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 83,
+          "autumn": 19
+        }
+      },
+      {
+        "seed": 11,
+        "with_season": 0.8740304332259219,
+        "without_season": 0.8384238848877775,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 12,
+        "with_season": 0.8732889382167963,
+        "without_season": 0.8214614742787459,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 13,
+        "with_season": 0.8741356769122743,
+        "without_season": 0.8405012722069959,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 83,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 14,
+        "with_season": 0.8670488868661584,
+        "without_season": 0.825992915672893,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 83,
+          "autumn": 19
+        }
+      },
+      {
+        "seed": 15,
+        "with_season": 0.8665214846641168,
+        "without_season": 0.8401915820029029,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 83,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 16,
+        "with_season": 0.877782056218714,
+        "without_season": 0.8340974167444756,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 17,
+        "with_season": 0.8773951734539971,
+        "without_season": 0.8370854119425548,
+        "detected": {
+          "winter": 2,
+          "spring": 6,
+          "summer": 83,
+          "autumn": 20
+        }
+      },
+      {
+        "seed": 18,
+        "with_season": 0.8736793178809986,
+        "without_season": 0.8356416041593941,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 83,
+          "autumn": 21
+        }
+      },
+      {
+        "seed": 19,
+        "with_season": 0.8729911196791967,
+        "without_season": 0.8361159848554806,
+        "detected": {
+          "winter": 2,
+          "spring": 5,
+          "summer": 84,
+          "autumn": 20
+        }
+      }
+    ]
+  }
 }

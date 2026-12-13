@@ -8,11 +8,13 @@ Replaces analysis-final.py (removed; see commit 81ab486). Cleaning, features, th
   with cleaning (fence, medians, z-scores) refit inside every fold;
 - the winner is the simplest configuration whose mean CV F1 is within one standard error
   of the best (one-standard-error rule), because the top scores differ by less than the
-  fold-to-fold spread. "Simpler" is fixed in advance: logistic regression < decision tree
+  fold-to-fold spread. The simplicity order used here is: logistic regression < decision tree
   < neural network, and inside a family a stronger L2 penalty, a shallower tree or larger
   leaf, and a narrower network count as simpler (the order of `grid` below);
 - the choice uses one fold assignment (seed 0); the whole CV and one-SE choice is then
   repeated with 20 fold seeds as a stability check;
+- two descriptive checks keep logistic L2 = 10 fixed across these same folds:
+  season ablation and out-of-fold recall by season. Neither changes model selection;
 - the test rows are scored once, for the chosen configuration only. Test scores of the
   earlier tree (analysis-final.py) had already been seen, so this is a comparison rather
   than a fully independent estimate.
@@ -172,6 +174,24 @@ grid = [
 ]
 
 
+def season_check(fold_data):
+    """Compare paired folds at fixed L2 = 10, using only development predictions."""
+    keep = [i for i, name in enumerate(names) if not name.startswith("inspection_season=")]
+    oof = np.full(len(y), np.nan)
+    without_f1 = []
+    for fit, held, x in fold_data:
+        full = logistic(x[fit], y[fit], 10)
+        oof[held] = full(x[held])
+        reduced = x[:, keep]
+        no_season = logistic(reduced[fit], y[fit], 10)
+        without_f1.append(metrics(y[held], no_season(reduced[held]))["f1"])
+
+    assert np.array_equal(np.flatnonzero(np.isfinite(oof)), np.sort(development))
+    # Pool the five validation folds before calculating recall for each season.
+    hits = {name: int((oof[rows] >= .5).sum()) for name, rows in seasonal_failures.items()}
+    return float(np.mean(without_f1)), hits
+
+
 def cross_validate(folds):
     fold_data = []
     for k in range(5):
@@ -190,7 +210,7 @@ def cross_validate(folds):
                              cv_failures=int(y[development].sum()),
                              cv_precision=float(caught/max(1, caught+alarms)),
                              cv_recall=float(caught/y[development].sum())))
-    return runs
+    return runs, season_check(fold_data)
 
 
 def one_se(runs):
@@ -199,15 +219,26 @@ def one_se(runs):
     return best, threshold, next(i for i, r in enumerate(runs) if r["cv_f1"] >= threshold)
 
 
+names = numeric + [f"{k}={v}" for k, levels in categories.items() for v in levels]
+dev_failures = development[y[development] == 1]
+seasonal_failures = {
+    name: dev_failures[df.inspection_season.iloc[dev_failures].to_numpy() == name]
+    for name in categories["inspection_season"]
+}
 folds = make_folds(0)
-runs = cross_validate(folds)
+runs, initial_check = cross_validate(folds)
 for r in runs:
     print(f"{r['family']:20s} {r['setting']:20s} CV F1 {r['cv_f1']:.3f} ± {r['cv_sd']:.3f}"
           f"  caught {r['cv_caught']}/{r['cv_failures']}")
 
 repeat_f1, repeat_pick = [], []
+season_checks = []
+l2_index = next(i for i, r in enumerate(runs) if r["setting"] == "L2 penalty 10")
 for seed in range(20):
-    repeat_runs = runs if seed == 0 else cross_validate(make_folds(seed))
+    repeat_runs, check = (runs, initial_check) if seed == 0 else cross_validate(make_folds(seed))
+    without_f1, hits = check
+    season_checks.append(dict(seed=seed, with_season=repeat_runs[l2_index]["cv_f1"],
+                              without_season=without_f1, detected=hits))
     repeat_f1.append([r["cv_f1"] for r in repeat_runs])
     repeat_pick.append(one_se(repeat_runs)[2])
 repeat_f1 = np.array(repeat_f1)
@@ -218,6 +249,27 @@ print("20 repeats (mean F1, SD across repeats, times best, times chosen by one-S
 for r in sorted(repeats, key=lambda r: -r["mean_f1"]):
     print(f"  {r['family']:20s} {r['setting']:20s} {r['mean_f1']:.4f} {r['sd_f1']:.4f}"
           f" {r['times_best']:2d}/20 {r['times_chosen']:2d}/20")
+
+# Each repeat uses the same 364 blocks. The 20 repeats are not independent samples.
+with_season = repeat_f1[:, l2_index]
+without_season = np.array([c["without_season"] for c in season_checks])
+ablation = dict(mean_f1_with=float(with_season.mean()), mean_f1_without=float(without_season.mean()),
+                mean_difference=float((with_season - without_season).mean()),
+                better_with=int((with_season > without_season).sum()))
+print("Season ablation (logistic L2 = 10):", ablation)
+recall_by_season = {}
+season_summary = {}
+for name, rows in seasonal_failures.items():
+    if not len(rows):
+        raise ValueError(f"No development failures in {name} to estimate recall")
+    recall = np.array([c["detected"][name] for c in season_checks]) / len(rows)
+    recall_by_season[name] = recall
+    season_summary[name] = dict(failures=len(rows), mean_recall=float(recall.mean()))
+    print(f"{name}: mean out-of-fold recall {recall.mean():.1%} ({len(rows)} failures)")
+higher = int((recall_by_season["summer"] > recall_by_season["autumn"]).sum())
+print(f"Summer recall exceeded autumn recall in {higher}/{len(season_checks)} repeats")
+season_analysis = dict(logistic_l2=10, ablation=ablation, out_of_fold=season_summary,
+                       summer_above_autumn=higher, repeats=season_checks)
 
 x_dev = prepare(development)
 best, threshold, winner = one_se(runs)
@@ -238,7 +290,6 @@ denominator = 1 + z*z/n
 center = (r + z*z/(2*n))/denominator
 margin = z*np.sqrt(r*(1-r)/n + z*z/(4*n*n))/denominator
 
-names = numeric + [f"{k}={v}" for k, levels in categories.items() for v in levels]
 coefficients = None
 if family == "Logistic regression":
     coefficients = sorted([dict(feature=name, coefficient=float(b), odds_ratio=float(np.exp(b)))
@@ -272,7 +323,8 @@ results = dict(
     flexibility_outliers=int((raw_flexibility > fence(development)).sum()),
     missing_cells=int(df[numeric].isna().sum().sum()),
     fold_sizes=[[len(f), int(y[f].sum())] for f in folds],
-    coefficients=coefficients, debris_groups=debris_groups, seasons=seasons)
+    coefficients=coefficients, debris_groups=debris_groups, seasons=seasons,
+    season_analysis=season_analysis)
 print("Wilson 95% recall interval:", results["recall_interval"])
 if len(sys.argv) > 2:
     with open(sys.argv[2], "w", encoding="utf-8") as stream:
