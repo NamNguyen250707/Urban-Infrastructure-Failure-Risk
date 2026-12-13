@@ -1,22 +1,24 @@
-"""Run: python analysis-cv.py path/to/urbandata.csv [results.json].
+"""Compare classifiers for urban infrastructure failure risk.
 
-Replaces analysis-final.py (removed; see commit 81ab486). Cleaning, features, the 12 configurations and the
-92-row test set are identical; only model selection changes:
-- the old 274-row training set and 90-row validation set are merged into one 364-row
-  development set (an 80/20 split with the same test rows as analysis-final.py);
-- each configuration is scored by stratified 5-fold cross-validation on those 364 rows,
-  with cleaning (fence, medians, z-scores) refit inside every fold;
-- the winner is the simplest configuration whose mean CV F1 is within one standard error
-  of the best (one-standard-error rule), because the top scores differ by less than the
-  fold-to-fold spread. The simplicity order used here is: logistic regression < decision tree
-  < neural network, and inside a family a stronger L2 penalty, a shallower tree or larger
-  leaf, and a narrower network count as simpler (the order of `grid` below);
-- the choice uses one fold assignment (seed 0); the whole CV and one-SE choice is then
-  repeated with 20 fold seeds as a stability check;
-- two descriptive checks keep logistic L2 = 10 fixed across these same folds:
-  season ablation and out-of-fold recall by season. Neither changes model selection;
-- this script refits preprocessing and the selected model on all 364 development rows,
-  then evaluates that model on the 92 test rows at a decision threshold of 0.50.
+Run: python analysis-cv.py path/to/urbandata.csv [results.json]
+
+1. Stratify the approximate 80/20 split by failure status (seed 42), yielding
+   364 development rows and 92 test rows.
+2. Compare 12 configurations across logistic regression, decision trees, and
+   neural networks using stratified five-fold cross-validation on the
+   development set. Fit the outlier fence, imputation medians, and scaling
+   statistics on each training fold. Score validation predictions by
+   failure-class F1 at a decision threshold of 0.50.
+3. Using the folds from seed 0, select the simplest configuration with mean
+   F1 within one standard error of the highest mean. The grid ranks logistic
+   regression first, then trees, then neural networks. Within each family,
+   simplicity favours stronger L2 regularisation, shallower trees or larger
+   minimum leaf sizes, and narrower networks, respectively.
+4. Check selection stability across 20 fold assignments, including seed 0.
+   For logistic regression with L2 = 10, assess the effect of removing season
+   and report out-of-fold recall by season.
+5. Refit preprocessing and the selected model on all 364 development rows.
+   Evaluate the model on the 92 test rows at a decision threshold of 0.50.
 """
 import sys
 import json
@@ -36,7 +38,7 @@ for field, allowed in categories.items():
 assert df.failure.isin([0, 1]).all()
 y = df.failure.to_numpy()
 
-# Same permutation as analysis-final.py, so the 92 test rows are the same rows.
+# Allocate about 80 percent of each class to development using seed 42.
 rng = np.random.default_rng(42)
 development, test = [], []
 for label in [0, 1]:
