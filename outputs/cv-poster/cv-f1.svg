@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" font-family="Arial, Helvetica, sans-serif">
+<line x1="46.00" y1="150.00" x2="712.00" y2="150.00" stroke="#D9D9D9" stroke-width="1"/>
+<text x="39.00" y="154.00" font-size="11" fill="#4A4F55" text-anchor="end">0.75</text>
+<line x1="46.00" y1="121.20" x2="712.00" y2="121.20" stroke="#D9D9D9" stroke-width="1"/>
+<text x="39.00" y="125.20" font-size="11" fill="#4A4F55" text-anchor="end">0.80</text>
+<line x1="46.00" y1="92.40" x2="712.00" y2="92.40" stroke="#D9D9D9" stroke-width="1"/>
+<text x="39.00" y="96.40" font-size="11" fill="#4A4F55" text-anchor="end">0.85</text>
+<line x1="46.00" y1="63.60" x2="712.00" y2="63.60" stroke="#D9D9D9" stroke-width="1"/>
+<text x="39.00" y="67.60" font-size="11" fill="#4A4F55" text-anchor="end">0.90</text>
+<line x1="46.00" y1="34.80" x2="712.00" y2="34.80" stroke="#D9D9D9" stroke-width="1"/>
+<text x="39.00" y="38.80" font-size="11" fill="#4A4F55" text-anchor="end">0.95</text>
+<line x1="46.00" y1="6.00" x2="712.00" y2="6.00" stroke="#D9D9D9" stroke-width="1"/>
+<text x="39.00" y="10.00" font-size="11" fill="#4A4F55" text-anchor="end">1.00</text>
+<line x1="46.00" y1="82.70" x2="712.00" y2="82.70" stroke="#1B2530" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="73.75" y1="59.23" x2="73.75" y2="103.34" stroke="#B84A2B" stroke-width="1.5"/>
+<line x1="68.75" y1="59.23" x2="78.75" y2="59.23" stroke="#B84A2B" stroke-width="1.5"/>
+<rect x="67.75" y="75.28" width="12.00" height="12.00" rx="6" fill="#B84A2B"/>
+<text x="73.75" y="54.23" font-size="10" fill="#B84A2B" text-anchor="middle" font-weight="bold">0.869</text>
+<text x="73.75" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">L2=10</text>
+<line x1="129.25" y1="52.30" x2="129.25" y2="104.28" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="124.25" y1="52.30" x2="134.25" y2="52.30" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="123.25" y="72.29" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="129.25" y="47.30" font-size="10" fill="#1B6B70" text-anchor="middle">0.874</text>
+<text x="129.25" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">L2=1</text>
+<line x1="184.75" y1="58.34" x2="184.75" y2="93.73" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="179.75" y1="58.34" x2="189.75" y2="58.34" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="178.75" y="70.03" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="184.75" y="53.34" font-size="10" fill="#1B6B70" text-anchor="middle">0.878</text>
+<text x="184.75" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">L2=0.1</text>
+<line x1="240.25" y1="52.83" x2="240.25" y2="117.67" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="235.25" y1="52.83" x2="245.25" y2="52.83" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="234.25" y="79.25" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="240.25" y="47.83" font-size="10" fill="#1B6B70" text-anchor="middle">0.862</text>
+<text x="240.25" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">L2=0.01</text>
+<line x1="295.75" y1="72.77" x2="295.75" y2="135.52" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="290.75" y1="72.77" x2="300.75" y2="72.77" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="289.75" y="98.15" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="295.75" y="67.77" font-size="10" fill="#1B6B70" text-anchor="middle">0.830</text>
+<text x="295.75" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">d2</text>
+<line x1="351.25" y1="57.47" x2="351.25" y2="111.81" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="346.25" y1="57.47" x2="356.25" y2="57.47" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="345.25" y="78.64" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="351.25" y="52.47" font-size="10" fill="#1B6B70" text-anchor="middle">0.863</text>
+<text x="351.25" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">d4 l10</text>
+<line x1="406.75" y1="69.47" x2="406.75" y2="131.90" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="401.75" y1="69.47" x2="411.75" y2="69.47" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="400.75" y="94.69" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="406.75" y="64.47" font-size="10" fill="#1B6B70" text-anchor="middle">0.836</text>
+<text x="406.75" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">d4 l5</text>
+<line x1="462.25" y1="75.50" x2="462.25" y2="130.03" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="457.25" y1="75.50" x2="467.25" y2="75.50" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="456.25" y="96.76" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="462.25" y="70.50" font-size="10" fill="#1B6B70" text-anchor="middle">0.832</text>
+<text x="462.25" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">d8</text>
+<line x1="517.75" y1="49.63" x2="517.75" y2="102.72" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="512.75" y1="49.63" x2="522.75" y2="49.63" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="511.75" y="70.17" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="517.75" y="44.63" font-size="10" fill="#1B6B70" text-anchor="middle">0.878</text>
+<text x="517.75" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">4u</text>
+<line x1="573.25" y1="48.57" x2="573.25" y2="104.52" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="568.25" y1="48.57" x2="578.25" y2="48.57" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="567.25" y="70.55" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="573.25" y="43.57" font-size="10" fill="#1B6B70" text-anchor="middle">0.878</text>
+<text x="573.25" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">8u</text>
+<line x1="628.75" y1="49.26" x2="628.75" y2="107.01" stroke="#1B6B70" stroke-width="1.5"/>
+<line x1="623.75" y1="49.26" x2="633.75" y2="49.26" stroke="#1B6B70" stroke-width="1.5"/>
+<rect x="622.75" y="72.13" width="12.00" height="12.00" rx="6" fill="#1B6B70"/>
+<text x="628.75" y="44.26" font-size="10" fill="#1B6B70" text-anchor="middle">0.875</text>
+<text x="628.75" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">16u .02</text>
+<line x1="684.25" y1="44.13" x2="684.25" y2="97.44" stroke="#1B2530" stroke-width="1.5"/>
+<line x1="679.25" y1="44.13" x2="689.25" y2="44.13" stroke="#1B2530" stroke-width="1.5"/>
+<rect x="678.25" y="64.78" width="12.00" height="12.00" rx="6" fill="#1B2530"/>
+<text x="684.25" y="39.13" font-size="10" fill="#1B2530" text-anchor="middle" font-weight="bold">0.888</text>
+<text x="684.25" y="165.00" font-size="10" fill="#4A4F55" text-anchor="middle">16u .08</text>
+<text x="157.00" y="182.00" font-size="11" fill="#1B2530" text-anchor="middle" font-weight="bold">Logistic regression</text>
+<text x="379.00" y="182.00" font-size="11" fill="#1B2530" text-anchor="middle" font-weight="bold">Decision tree</text>
+<line x1="268.00" y1="26.00" x2="268.00" y2="184.00" stroke="#D9D9D9" stroke-width="1"/>
+<text x="601.00" y="182.00" font-size="11" fill="#1B2530" text-anchor="middle" font-weight="bold">Neural network</text>
+<line x1="490.00" y1="26.00" x2="490.00" y2="184.00" stroke="#D9D9D9" stroke-width="1"/>
+<text x="50.00" y="18.00" font-size="10" fill="#4A4F55" text-anchor="start">dot = mean F1 over 5 folds, line = ±1 SD, dashed = one-SE limit 0.867</text>
+<text x="712.00" y="18.00" font-size="10" fill="#4A4F55" text-anchor="end">orange = chosen, black = highest mean</text>
+</svg>

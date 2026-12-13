@@ -1,0 +1,427 @@
+{
+  "runs": [
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 10",
+      "cv_f1": 0.8693013073882639,
+      "cv_sd": 0.0382887770044739,
+      "cv_se": 0.017123261631466883,
+      "cv_caught": 111,
+      "cv_false_alarms": 10,
+      "cv_failures": 134,
+      "cv_precision": 0.9173553719008265,
+      "cv_recall": 0.8283582089552238
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 1",
+      "cv_f1": 0.874490089256291,
+      "cv_sd": 0.04512287028584567,
+      "cv_se": 0.020179561059811255,
+      "cv_caught": 113,
+      "cv_false_alarms": 11,
+      "cv_failures": 134,
+      "cv_precision": 0.9112903225806451,
+      "cv_recall": 0.8432835820895522
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 0.1",
+      "cv_f1": 0.8784122990915444,
+      "cv_sd": 0.030723104300085905,
+      "cv_se": 0.013739789938961636,
+      "cv_caught": 116,
+      "cv_false_alarms": 14,
+      "cv_failures": 134,
+      "cv_precision": 0.8923076923076924,
+      "cv_recall": 0.8656716417910447
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 0.01",
+      "cv_f1": 0.8624166968102278,
+      "cv_sd": 0.056285675809190215,
+      "cv_se": 0.02517171945377296,
+      "cv_caught": 114,
+      "cv_false_alarms": 16,
+      "cv_failures": 134,
+      "cv_precision": 0.8769230769230769,
+      "cv_recall": 0.8507462686567164
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 2, leaf ≥5",
+      "cv_f1": 0.8296049935448719,
+      "cv_sd": 0.05447241287901982,
+      "cv_se": 0.02436080361918467,
+      "cv_caught": 118,
+      "cv_false_alarms": 33,
+      "cv_failures": 134,
+      "cv_precision": 0.7814569536423841,
+      "cv_recall": 0.8805970149253731
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 4, leaf ≥10",
+      "cv_f1": 0.8634699922195992,
+      "cv_sd": 0.047167608551766285,
+      "cv_se": 0.021093995811569965,
+      "cv_caught": 113,
+      "cv_false_alarms": 15,
+      "cv_failures": 134,
+      "cv_precision": 0.8828125,
+      "cv_recall": 0.8432835820895522
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 4, leaf ≥5",
+      "cv_f1": 0.8356151489835699,
+      "cv_sd": 0.05419565736902328,
+      "cv_se": 0.02423703479248469,
+      "cv_caught": 113,
+      "cv_false_alarms": 24,
+      "cv_failures": 134,
+      "cv_precision": 0.8248175182481752,
+      "cv_recall": 0.8432835820895522
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 8, leaf ≥5",
+      "cv_f1": 0.8320073058463151,
+      "cv_sd": 0.04734061336850202,
+      "cv_se": 0.021171365917701163,
+      "cv_caught": 113,
+      "cv_false_alarms": 25,
+      "cv_failures": 134,
+      "cv_precision": 0.8188405797101449,
+      "cv_recall": 0.8432835820895522
+    },
+    {
+      "family": "Neural network",
+      "setting": "4 units, rate 0.08",
+      "cv_f1": 0.8781714524222849,
+      "cv_sd": 0.04608383054182277,
+      "cv_se": 0.020609315551019337,
+      "cv_caught": 116,
+      "cv_false_alarms": 14,
+      "cv_failures": 134,
+      "cv_precision": 0.8923076923076924,
+      "cv_recall": 0.8656716417910447
+    },
+    {
+      "family": "Neural network",
+      "setting": "8 units, rate 0.08",
+      "cv_f1": 0.8775245269854434,
+      "cv_sd": 0.04856087157533267,
+      "cv_se": 0.02171708197781623,
+      "cv_caught": 116,
+      "cv_false_alarms": 14,
+      "cv_failures": 134,
+      "cv_precision": 0.8923076923076924,
+      "cv_recall": 0.8656716417910447
+    },
+    {
+      "family": "Neural network",
+      "setting": "16 units, rate 0.02",
+      "cv_f1": 0.8747687754347021,
+      "cv_sd": 0.05013289854910899,
+      "cv_se": 0.022420113812981656,
+      "cv_caught": 113,
+      "cv_false_alarms": 11,
+      "cv_failures": 134,
+      "cv_precision": 0.9112903225806451,
+      "cv_recall": 0.8432835820895522
+    },
+    {
+      "family": "Neural network",
+      "setting": "16 units, rate 0.08",
+      "cv_f1": 0.8875269384703348,
+      "cv_sd": 0.04627062614624921,
+      "cv_se": 0.02069285308489847,
+      "cv_caught": 116,
+      "cv_false_alarms": 11,
+      "cv_failures": 134,
+      "cv_precision": 0.9133858267716536,
+      "cv_recall": 0.8656716417910447
+    }
+  ],
+  "repeats": [
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 10",
+      "mean_f1": 0.8734378629812338,
+      "sd_f1": 0.0037693975041281596,
+      "times_best": 0,
+      "times_chosen": 17
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 1",
+      "mean_f1": 0.878238958244474,
+      "sd_f1": 0.008108712819988312,
+      "times_best": 5,
+      "times_chosen": 2
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 0.1",
+      "mean_f1": 0.8753858983846978,
+      "sd_f1": 0.011098459507912785,
+      "times_best": 3,
+      "times_chosen": 0
+    },
+    {
+      "family": "Logistic regression",
+      "setting": "L2 penalty 0.01",
+      "mean_f1": 0.8720150584112949,
+      "sd_f1": 0.012271907786162238,
+      "times_best": 2,
+      "times_chosen": 0
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 2, leaf ≥5",
+      "mean_f1": 0.8372727798097896,
+      "sd_f1": 0.015469188006275092,
+      "times_best": 0,
+      "times_chosen": 0
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 4, leaf ≥10",
+      "mean_f1": 0.8646063869784161,
+      "sd_f1": 0.014545925627408331,
+      "times_best": 1,
+      "times_chosen": 0
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 4, leaf ≥5",
+      "mean_f1": 0.8509516720739079,
+      "sd_f1": 0.013384347642435629,
+      "times_best": 0,
+      "times_chosen": 0
+    },
+    {
+      "family": "Decision tree",
+      "setting": "Depth 8, leaf ≥5",
+      "mean_f1": 0.8499872109128995,
+      "sd_f1": 0.014230133158635042,
+      "times_best": 0,
+      "times_chosen": 0
+    },
+    {
+      "family": "Neural network",
+      "setting": "4 units, rate 0.08",
+      "mean_f1": 0.8786632374300302,
+      "sd_f1": 0.006751764628417154,
+      "times_best": 6,
+      "times_chosen": 1
+    },
+    {
+      "family": "Neural network",
+      "setting": "8 units, rate 0.08",
+      "mean_f1": 0.8739753809725898,
+      "sd_f1": 0.0073788617922035836,
+      "times_best": 0,
+      "times_chosen": 0
+    },
+    {
+      "family": "Neural network",
+      "setting": "16 units, rate 0.02",
+      "mean_f1": 0.8745357869468353,
+      "sd_f1": 0.006884091454179474,
+      "times_best": 2,
+      "times_chosen": 0
+    },
+    {
+      "family": "Neural network",
+      "setting": "16 units, rate 0.08",
+      "mean_f1": 0.8754450096446666,
+      "sd_f1": 0.008656587434275395,
+      "times_best": 1,
+      "times_chosen": 0
+    }
+  ],
+  "best": 11,
+  "winner": 0,
+  "one_se_threshold": 0.8668340853854364,
+  "final": {
+    "tn": 55,
+    "fp": 3,
+    "fn": 3,
+    "tp": 31,
+    "f1": 0.9117647058823529,
+    "precision": 0.9117647058823529,
+    "recall": 0.9117647058823529,
+    "accuracy": 0.9347826086956522
+  },
+  "recall_interval": [
+    0.7703951343719164,
+    0.9695340563253507
+  ],
+  "majority_accuracy": 0.6304347826086957,
+  "fence_development": 43.829303798285835,
+  "flexibility_outliers": 2,
+  "missing_cells": 11,
+  "fold_sizes": [
+    [
+      73,
+      27
+    ],
+    [
+      73,
+      27
+    ],
+    [
+      73,
+      27
+    ],
+    [
+      73,
+      27
+    ],
+    [
+      72,
+      26
+    ]
+  ],
+  "coefficients": [
+    {
+      "feature": "inspection_season=summer",
+      "coefficient": 1.1503578616334846,
+      "odds_ratio": 3.1593233080143204
+    },
+    {
+      "feature": "inspection_season=winter",
+      "coefficient": -0.6444730799961796,
+      "odds_ratio": 0.524939070142963
+    },
+    {
+      "feature": "surface_debris",
+      "coefficient": 0.5729774878570977,
+      "odds_ratio": 1.7735398911200537
+    },
+    {
+      "feature": "inspection_season=spring",
+      "coefficient": -0.5408974571801023,
+      "odds_ratio": 0.5822254953817996
+    },
+    {
+      "feature": "material_flexibility",
+      "coefficient": 0.4927728232797846,
+      "odds_ratio": 1.6368486252455243
+    },
+    {
+      "feature": "asset_density",
+      "coefficient": 0.44273240941315634,
+      "odds_ratio": 1.5569556519175323
+    },
+    {
+      "feature": "infrastructure_age",
+      "coefficient": 0.3423410213588177,
+      "odds_ratio": 1.4082404557110975
+    },
+    {
+      "feature": "recent_precipitation",
+      "coefficient": 0.3007724593159759,
+      "odds_ratio": 1.350901921416801
+    },
+    {
+      "feature": "structural_mass_ratio",
+      "coefficient": 0.2653431616238804,
+      "odds_ratio": 1.3038783400233631
+    },
+    {
+      "feature": "vibration_exposure",
+      "coefficient": 0.11569793404613711,
+      "odds_ratio": 1.1226567045420246
+    },
+    {
+      "feature": "inspection_window=night",
+      "coefficient": -0.07597154357282647,
+      "odds_ratio": 0.9268425808125241
+    },
+    {
+      "feature": "inspection_window=morning",
+      "coefficient": 0.04580819557247797,
+      "odds_ratio": 1.0468735967081173
+    },
+    {
+      "feature": "inspection_season=autumn",
+      "coefficient": 0.03501267554279664,
+      "odds_ratio": 1.0356328359247597
+    },
+    {
+      "feature": "inspection_window=afternoon",
+      "coefficient": 0.030163348000349137,
+      "odds_ratio": 1.0306228703894247
+    },
+    {
+      "feature": "moisture_stress",
+      "coefficient": 0.028219845170097537,
+      "odds_ratio": 1.0286217970995737
+    }
+  ],
+  "debris_groups": [
+    {
+      "label": "≤8.50",
+      "count": 54,
+      "failures": 3
+    },
+    {
+      "label": "(8.50, 9.00]",
+      "count": 105,
+      "failures": 6
+    },
+    {
+      "label": "(9.00, 9.50]",
+      "count": 93,
+      "failures": 23
+    },
+    {
+      "label": "(9.50, 10.00]",
+      "count": 37,
+      "failures": 30
+    },
+    {
+      "label": ">10.00",
+      "count": 75,
+      "failures": 72
+    }
+  ],
+  "seasons": [
+    {
+      "season": "summer",
+      "dev_blocks": 113,
+      "dev_failures": 95,
+      "test_failures": 20,
+      "test_missed": 1,
+      "test_false_alarms": 0
+    },
+    {
+      "season": "autumn",
+      "dev_blocks": 94,
+      "dev_failures": 29,
+      "test_failures": 10,
+      "test_missed": 1,
+      "test_false_alarms": 1
+    },
+    {
+      "season": "spring",
+      "dev_blocks": 66,
+      "dev_failures": 7,
+      "test_failures": 4,
+      "test_missed": 1,
+      "test_false_alarms": 2
+    },
+    {
+      "season": "winter",
+      "dev_blocks": 91,
+      "dev_failures": 3,
+      "test_failures": 0,
+      "test_missed": 0,
+      "test_false_alarms": 0
+    }
+  ]
+}
