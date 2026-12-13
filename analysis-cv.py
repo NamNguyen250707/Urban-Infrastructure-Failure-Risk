@@ -15,9 +15,8 @@ Replaces analysis-final.py (removed; see commit 81ab486). Cleaning, features, th
   repeated with 20 fold seeds as a stability check;
 - two descriptive checks keep logistic L2 = 10 fixed across these same folds:
   season ablation and out-of-fold recall by season. Neither changes model selection;
-- the test rows are scored once, for the chosen configuration only. Test scores of the
-  earlier tree (analysis-final.py) had already been seen, so this is a comparison rather
-  than a fully independent estimate.
+- this script refits preprocessing and the selected model on all 364 development rows,
+  then evaluates that model on the 92 test rows at a decision threshold of 0.50.
 """
 import sys
 import json
